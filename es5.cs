@@ -14,11 +14,14 @@ namespace VerificaViggi1
         public class BatteriaEventArgs : EventArgs
         {
             private int _batteria;
+            private string _modello;
             public int batteria { get { return _batteria; } }
+            public string modello { get { return _modello; } }
 
-            public BatteriaEventArgs(int p)
+            public BatteriaEventArgs(int p, string m)
             {
                 _batteria = p;
+                _modello = m;
             }
         }
         public class CSmartphone : IDispositivo, IComparable
@@ -55,7 +58,7 @@ namespace VerificaViggi1
                 return this._batteria.CompareTo(temp.batteria);
             }
 
-            public EventHandler<BatteriaEventArgs> BatteriaScarica;
+            public EventHandler<BatteriaEventArgs>? BatteriaScarica;
 
             protected void OnBatteriaScarica(BatteriaEventArgs e)
             {
@@ -66,7 +69,7 @@ namespace VerificaViggi1
             {
                 if (_batteria < 20)
                 {
-                    OnBatteriaScarica(new BatteriaEventArgs(_batteria));
+                    OnBatteriaScarica(new BatteriaEventArgs(_batteria, _marca));
                 }
                 return "Batteria: " + _batteria;
             }
@@ -76,7 +79,7 @@ namespace VerificaViggi1
         {
             static void GestisciBatteria(object? sender, BatteriaEventArgs e)
             {
-                Console.WriteLine("Allarme, Batteria quasi scarsi: " + e.batteria);
+                Console.WriteLine("Allarme, Batteria quasi scarsi: " + e.batteria + " dello Smartphone: " + e.modello);
             }
 
             CSmartphone s1 = new CSmartphone();
